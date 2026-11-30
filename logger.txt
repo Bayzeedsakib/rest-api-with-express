@@ -220,3 +220,9 @@ Method: POST | Url: /api/v1/auth/refresh-token | Time:1796042660402
 Method: POST | Url: /api/v1/auth/refresh-token | Time:1796042730265
 
 Method: POST | Url: /api/v1/auth/refresh-token | Time:1796042765037
+
+Method: POST | Url: /api/v1/auth/login | Time:1796044060012
+
+Method: POST | Url: /api/v1/auth/login | Time:1796044108341
+
+Method: POST | Url: /api/v1/auth/login | Time:1796044116894
