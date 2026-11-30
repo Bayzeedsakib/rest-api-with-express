@@ -5,6 +5,17 @@ const userLogin = async (req: Request, res: Response) => {
   try {
     const result = await authService.userLoginFromDb(req.body);
 
+    const { refreshToken } = result;
+
+    res.cookie("refreshToken", refreshToken, {
+      secure: false, //http-false,  https - true, in production: true , in localhost: false
+      httpOnly: true, // prevent xss attack
+      sameSite: "lax", // none, strict, lax
+      //maxAge:
+      path: "/",
+      domain: "localhost", // .example.com
+    });
+
     res.status(200).json({
       success: true,
       message: "User login successfully",
