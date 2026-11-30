@@ -30,6 +30,27 @@ const userLogin = async (req: Request, res: Response) => {
   }
 };
 
+const generateToekn = async (req: Request, res: Response) => {
+  try {
+    const result = await authService.generateAccessToken(
+      req.cookies.refreshToken,
+    );
+
+    res.status(200).json({
+      sucess: true,
+      message: " Access token generated",
+      data: result,
+    });
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: error?.message,
+      error: error,
+    });
+  }
+};
+
 export const authController = {
   userLogin,
+  generateToekn,
 };
