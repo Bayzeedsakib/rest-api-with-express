@@ -10,8 +10,15 @@ import { profileRoute } from "./modules/profile/profile.route";
 import { authRoute } from "./modules/auth/auth.route";
 import fs from "fs";
 import logger from "./middleware/logger";
+import globalErrorHandler from "./middleware/globalErrorHandler";
+import cors from "cors";
 
 const app: Application = express();
+
+const corsOptions = {
+  origin: ["http//localhost:3000"],
+  optionSuccessStatus: 200,
+};
 
 app.use(express.json());
 app.use(express.text());
@@ -30,5 +37,7 @@ app.get("/", (req: Request, res: Response) => {
     author: "PH",
   });
 });
+
+app.use(globalErrorHandler);
 
 export default app;
